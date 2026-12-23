@@ -43,4 +43,3 @@ To connect an existing form service or Vercel endpoint, copy `.env.example` to `
 ## Photography
 
 The hero image is by [Gerritt Tisdale on Pexels](https://www.pexels.com/photo/photo-of-opened-brown-wooden-sliding-house-gate-922797/). Additional reference photographs are from Unsplash, with individual credits and source links in `src/site.ts`. Review the applicable image licenses and replace reference photos with your own approved work as needed.
-

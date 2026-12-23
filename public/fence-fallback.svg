@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="boards" width="34" height="240" patternUnits="userSpaceOnUse">
+      <rect width="32" height="240" fill="#a47b52"/>
+      <path d="M3 0v240M13 10q-5 60 0 115t1 105M25 0q-4 80 0 155" fill="none" stroke="#755438" stroke-width="1.5" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="620" fill="#d4dfd1"/>
+  <path d="M0 220Q90 90 210 182T420 154T670 173T950 121T1200 150V355H0Z" fill="#9bad91"/>
+  <path d="M0 256Q110 138 240 222T500 190T760 202T980 168T1200 198V370H0Z" fill="#748b70"/>
+  <path d="M0 262 1200 190 1200 450 0 510Z" fill="url(#boards)" stroke="#73553d" stroke-width="4"/>
+  <path d="M0 262 1200 190 1200 201 0 275Z" fill="#c49a6b"/>
+  <path d="M0 495 1200 432V620H0Z" fill="#7c936e"/>
+  <path d="M0 556Q320 480 680 528T1200 488V620H0Z" fill="#617a56"/>
+</svg>
