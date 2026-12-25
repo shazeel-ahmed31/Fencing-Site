@@ -55,6 +55,13 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .header-cta:hover, .light-button:hover { background: var(--wood); border-color: var(--wood); color: var(--deep); }
 .dark-button:hover { background: #304a3a; border-color: #304a3a; }
 .menu-toggle, .mobile-menu { display: none; }
+.header-actions { display: flex; align-items: center; gap: 9px; }
+.call-cta { min-height: 46px; white-space: nowrap; color: var(--paper); background: #ffffff12; border-color: #ffffff75; }
+.call-cta:hover { background: #ffffff24; }
+.solid .call-cta { color: var(--forest); border-color: var(--line); background: transparent; }
+.solid .call-cta:hover { background: var(--cream); }
+.review-stars { display: flex; align-items: center; gap: 4px; color: #edc79b; margin: 0 0 18px; }
+.review-stars span { margin-left: 8px; color: #f5f3eb; font-size: 13px; font-weight: 700; }
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--forest); color: white; min-height: min(900px, 91svh); display: flex; align-items: center; }
 .hero-photo, .hero-slide, .hero-shade { position: absolute; inset: 0; }
 .hero-photo { z-index: -3; }
@@ -127,8 +134,11 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .design-section { background: #eae7dc; }
 .comparison { border: 1px solid #b8bead; }
 .compare-stage { position: relative; overflow: hidden; aspect-ratio: 2.4; background: #aab7a0; }
+.compare-layer img { object-position: center 55%; }
+.compare-finished img { object-position: center 58%; }
 .compare-layer { position: absolute; inset: 0; }
 .compare-layer svg { display: block; width: 100%; height: 100%; }
+.compare-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .compare-label { position: absolute; top: 16px; padding: 7px 11px; background: var(--forest); color: white; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: 11px; pointer-events: none; }
 .compare-label.before { left: 16px; }.compare-label.after { right: 16px; }
 .compare-divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; transform: translateX(-50%); background: #fff; pointer-events: none; }
@@ -148,6 +158,11 @@ h1, h2, h3, p, blockquote { margin: 0; }
 .project-item:nth-child(even) .project-image { aspect-ratio: 1.35; }
 .project-open { position: absolute; right: 13px; bottom: 13px; width: 42px; height: 42px; display: grid; place-items: center; background: var(--paper); color: var(--forest); transition: background .2s; }
 .project-item:hover .project-open { background: var(--wood); }
+.project-item { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.project-item:hover { transform: translateY(-5px); }
+.service-tabs button { transition: color .22s, padding .22s, background .22s; }
+.quote-block { min-height: 285px; }
+.call-cta svg { flex: none; }
 .project-meta { display: flex; align-items: center; justify-content: space-between; padding: 13px 0 15px; border-bottom: 1px solid var(--line); }
 .project-meta small, .project-meta strong { display: block; }
 .project-meta small { color: #786449; }
@@ -217,11 +232,12 @@ h1, h2, h3, p, blockquote { margin: 0; }
   .service-description { grid-template-columns: 1fr; }.service-description .inline-link { grid-column: auto; }
 }
 @media (max-width: 820px) {
-  .header-inner { min-height: 70px; }.desktop-nav, .header-cta { display: none; }
+  .header-inner { min-height: 70px; }.desktop-nav, .header-actions { display: none; }
   .menu-toggle { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid currentColor; background: transparent; color: inherit; }
   .mobile-menu { display: grid; background: var(--paper); color: var(--forest); padding: 12px 32px 22px; border-top: 1px solid var(--line); }
   .mobile-menu > a:not(.button) { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 11px 0; font-weight: 700; }
   .mobile-menu .button { margin-top: 15px; }
+  .mobile-call-link { display: flex; align-items: center; gap: 8px; }
   .hero { min-height: 620px; min-height: min(780px, 92svh); }
   .hero-feature img { object-position: 76% 55% !important; }
   .hero h1 { font-size: clamp(70px, 11vw, 104px); }
