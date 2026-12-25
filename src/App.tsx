@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Menu, Phone, Star, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Menu, Pause, Phone, Play, Star, X } from 'lucide-react'
 import Comparison from './Comparison'
 import { company, heroImages, imageUrl, imageWidths, processSteps, projects, services, testimonials, type ImageAsset } from './site'
 
@@ -78,10 +78,18 @@ function Photo({ image, eager = false, className = '' }: { image: ImageAsset, ea
 
 function Hero() {
   const [slide, setSlide] = useState(0)
+  const [videoPaused, setVideoPaused] = useState(false)
   const section = useRef<HTMLElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08])
+  function toggleVideo() {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) { video.play().catch(() => undefined); setVideoPaused(false) }
+    else { video.pause(); setVideoPaused(true) }
+  }
   return <section className="hero" id="home" ref={section} aria-labelledby="hero-title">
     <motion.div className="hero-photo" style={reduced ? undefined : { scale }}>
       <AnimatePresence initial={false}>{heroImages.map((item, i) => i === slide && <motion.div className={'hero-slide' + (i === 0 ? ' hero-feature' : '')} key={item.image.id}
@@ -89,14 +97,17 @@ function Hero() {
         <Photo image={item.image} eager />
       </motion.div>)}</AnimatePresence>
     </motion.div>
+    <video ref={videoRef} className="hero-video" autoPlay={!reduced} muted loop playsInline preload="metadata" poster={imageUrl(heroImages[0].image, 1200)} aria-hidden="true">
+      <source src="/videos/florida-fence-installation.mp4" type="video/mp4" />
+    </video>
     <div className="hero-shade" />
     <div className="shell hero-content">
-      <motion.div className="hero-kicker" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .5 }}><span className="rule" /> Fencing &amp; Outdoor Works</motion.div>
+      <motion.div className="hero-kicker" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .5 }}><span className="rule" /> Florida Fencing &amp; Outdoor Works</motion.div>
       <motion.h1 id="hero-title" initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease: [.22, 1, .36, 1] }}>
         Boundaries<br />built with <em>purpose.</em>
       </motion.h1>
       <motion.p initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduced ? 0 : .15, duration: .55 }}>
-        Custom fencing and gates crafted for the way you live outside.
+        Thoughtful fences and gates for Florida sun, rain, and outdoor living.
       </motion.p>
       <div className="hero-actions">
         <a className="button light-button" href="#contact">Get a Free Estimate <ArrowUpRight size={19} /></a>
@@ -109,11 +120,11 @@ function Hero() {
           <span>0{i + 1}</span><i />
         </button>)}
       </div>
-      <div className="hero-caption"><span>Image study</span><strong>{heroImages[slide].label}</strong></div>
+      <div className="hero-caption"><span>AI-generated installation scene</span><strong>Concept video · Florida fencing</strong></div>
+      <button className="hero-video-toggle" type="button" aria-label={videoPaused ? 'Play hero video' : 'Pause hero video'} onClick={toggleVideo}>{videoPaused ? <Play size={17} /> : <Pause size={17} />}</button>
     </div>
   </section>
 }
-
 function SectionLabel({ number, children }: { number: string, children: ReactNode }) {
   return <div className="section-label"><span>{number}</span><i />{children}</div>
 }
