@@ -173,7 +173,7 @@ function DesignComparison() {
     <Reveal><SectionLabel number="03">Design study</SectionLabel>
       <div className="section-heading-row"><h2 className="display-heading">See the difference.</h2><p>Explore how a renewed fence can change the feel of the same outdoor space.</p></div>
       <Comparison />
-      <p className="caption-note">Illustrated concept comparison. This is not a completed customer project.</p>
+      <p className="caption-note">Reference photos show existing and finished fence styles; they are not a documented customer before and after.</p>
     </Reveal>
   </div></section>
 }
