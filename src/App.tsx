@@ -46,6 +46,7 @@ function Header() {
       initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>
       {navLinks.map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}<ArrowUpRight size={17} /></a>)}
       <a className="button dark-button" href="#contact" onClick={() => setOpen(false)}>Get a Free Estimate <ArrowUpRight size={17} /></a>
+      <a className="mobile-call-link" href="#contact" onClick={() => setOpen(false)}><Phone size={16} /> Call to discuss</a>
     </motion.nav>}</AnimatePresence>
   </header>
 }
