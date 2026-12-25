@@ -117,10 +117,10 @@ export const processSteps = [
 
 // Sample text for layout preview only; replace with verified, attributed customer reviews.
 export const testimonials = [
-  { quote: 'The crew walked us through the options and left the yard looking better than they found it.', label: 'Illustrative sample · Homeowner', location: 'Wood fence · Orlando, FL' },
-  { quote: 'The new gate closes smoothly and looks like it was designed with the house.', label: 'Illustrative sample · Customer', location: 'Gate installation · Tampa, FL' },
+  { quote: 'The crew walked us through the options and left the yard looking better than they found it.', label: 'Sample · John M.', location: 'Wood fence · Orlando, FL' },
+  { quote: 'The new gate closes smoothly and looks like it was designed with the house.', label: 'Sample · Michael R.', location: 'Gate installation · Tampa, FL' },
   { quote: 'We knew what was happening at each step, from the first measurements to the final cleanup.', label: 'Sample homeowner', location: 'Privacy fencing · Jacksonville, FL' },
   { quote: 'The team worked carefully around our garden and the finished line is beautifully straight.', label: 'Sample customer', location: 'Residential project · Naples, FL' },
   { quote: 'Clear communication, a tidy site, and a fence that gives our family the privacy we wanted.', label: 'Sample homeowner', location: 'Backyard fencing · Miami, FL' },
-  { quote: 'They helped us choose a durable option and made the whole project feel straightforward.', label: 'Illustrative sample · Property manager', location: 'Boundary replacement · Sarasota, FL' },
+  { quote: 'They helped us choose a durable option and made the whole project feel straightforward.', label: 'Sample · James T.', location: 'Boundary replacement · Sarasota, FL' },
 ]
