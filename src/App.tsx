@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Menu, Phone, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Menu, Phone, Star, X } from 'lucide-react'
 import Comparison from './Comparison'
 import { company, heroImages, imageUrl, imageWidths, processSteps, projects, services, testimonials, type ImageAsset } from './site'
 
@@ -39,7 +39,7 @@ function Header() {
     <div className="shell header-inner">
       <Brand />
       <nav className="desktop-nav" aria-label="Main navigation">{navLinks.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
-      <a className="button header-cta" href="#contact">Get a Free Estimate <ArrowUpRight size={17} /></a>
+      <div className="header-actions"><a className="button call-cta" href="#contact"><Phone size={16} /> Call to discuss</a><a className="button header-cta" href="#contact">Get a Free Estimate <ArrowUpRight size={17} /></a></div>
       <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
     </div>
     <AnimatePresence>{open && <motion.nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-menu"
@@ -232,20 +232,28 @@ function Process() {
 
 function Testimonials() {
   const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
   const review = testimonials[index]
-  return <section className="testimonials section-space"><div className="shell testimonial-layout">
-    <div><SectionLabel number="06">Customer voices</SectionLabel><h2 className="display-heading">What clients say.</h2>
-      <p className="caption-note">Example testimonials. Replace with approved customer feedback.</p></div>
-    <div className="quote-block" aria-live="polite"><span className="quote-mark">“</span>
-      <AnimatePresence mode="wait" initial={false}><motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .18 }}>
-        <blockquote>{review.quote}</blockquote><p><strong>{review.label}</strong> · {review.location}</p>
-      </motion.div></AnimatePresence>
-      <div className="quote-controls"><button aria-label="Previous testimonial" onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}><ArrowLeft size={19} /></button>
-        <span>0{index + 1} / 0{testimonials.length}</span><button aria-label="Next testimonial" onClick={() => setIndex((index + 1) % testimonials.length)}><ArrowRight size={19} /></button></div>
+  useEffect(() => {
+    if (paused || testimonials.length < 2) return
+    const timer = window.setInterval(() => setIndex(current => (current + 1) % testimonials.length), 4800)
+    return () => window.clearInterval(timer)
+  }, [paused])
+  return <section className="testimonials section-space" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="shell testimonial-layout">
+      <div><SectionLabel number="06">Customer voices</SectionLabel><h2 className="display-heading">What clients say.</h2>
+        <p className="caption-note">Sample review copy for layout preview. Replace with verified customer feedback before publishing.</p></div>
+      <div className="quote-block" aria-live="polite"><span className="quote-mark">“</span>
+        <AnimatePresence mode="wait" initial={false}><motion.div key={index} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18 }} transition={{ duration: .24 }}>
+          <div className="review-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={18} fill="currentColor" aria-hidden="true" />)}<span>5.0</span></div>
+          <blockquote>{review.quote}</blockquote><p><strong>{review.label}</strong> · {review.location}</p>
+        </motion.div></AnimatePresence>
+        <div className="quote-controls"><button aria-label="Previous testimonial" onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}><ArrowLeft size={19} /></button>
+          <span>0{index + 1} / 0{testimonials.length}</span><button aria-label="Next testimonial" onClick={() => setIndex((index + 1) % testimonials.length)}><ArrowRight size={19} /></button></div>
+      </div>
     </div>
-  </div></section>
+  </section>
 }
-
 type EstimateData = { name: string, phone: string, email: string, service: string, details: string }
 function Contact() {
   const [service, setService] = useState('')
