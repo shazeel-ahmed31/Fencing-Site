@@ -23,11 +23,21 @@ function Brand() {
 function Header() {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [active, setActive] = useState('#home')
   useEffect(() => {
-    const update = () => setSolid(window.scrollY > 32)
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(max > 0 ? window.scrollY / max : 0)
+      setSolid(window.scrollY > 32)
+      let current = '#home'
+      for (const [, href] of navLinks) { const section = document.querySelector(href); if (section && section.getBoundingClientRect().top <= 150) current = href }
+      setActive(current)
+    }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    window.addEventListener('resize', update)
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [])
   useEffect(() => {
     if (!open) return
@@ -36,21 +46,20 @@ function Header() {
     return () => window.removeEventListener('keydown', close)
   }, [open])
   return <header className={'site-header' + (solid || open ? ' solid' : '')}>
+    <div className="header-progress" style={{ transform: `scaleX(${progress})` }} />
     <div className="shell header-inner">
       <Brand />
-      <nav className="desktop-nav" aria-label="Main navigation">{navLinks.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
+      <nav className="desktop-nav" aria-label="Main navigation">{navLinks.map(([name, href]) => <a key={href} href={href} className={active === href ? 'nav-current' : ''} aria-current={active === href ? 'location' : undefined}>{name}</a>)}</nav>
       <div className="header-actions"><a className="button call-cta" href="#contact"><Phone size={16} /> Call to discuss</a><a className="button header-cta" href="#contact">Get a Free Estimate <ArrowUpRight size={17} /></a></div>
       <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
     </div>
-    <AnimatePresence>{open && <motion.nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-menu"
-      initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>
-      {navLinks.map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}<ArrowUpRight size={17} /></a>)}
+    <AnimatePresence>{open && <motion.nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-menu" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .22 }}>
+      {navLinks.map(([name, href], i) => <motion.a key={href} href={href} onClick={() => setOpen(false)} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * .035 }}>{name}<ArrowUpRight size={17} /></motion.a>)}
       <a className="button dark-button" href="#contact" onClick={() => setOpen(false)}>Get a Free Estimate <ArrowUpRight size={17} /></a>
       <a className="mobile-call-link" href="#contact" onClick={() => setOpen(false)}><Phone size={16} /> Call to discuss</a>
     </motion.nav>}</AnimatePresence>
   </header>
 }
-
 function Reveal({ children, className = '' }: { children: ReactNode, className?: string }) {
   const reduced = useReducedMotion()
   return <motion.div className={className} initial={reduced ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
@@ -333,12 +342,17 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer className="footer"><div className="shell"><div className="footer-main"><Brand />
-    <nav aria-label="Footer navigation">{navLinks.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav></div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} {company.name}</span><span>Fencing &amp; Outdoor Works</span></div>
-  </div></footer>
+  return <footer className="footer">
+    <div className="shell">
+      <div className="footer-ribbon"><span>Fencing, with a little more thought.</span><a href="#projects">Explore our work <ArrowUpRight size={17} /></a></div>
+      <div className="footer-main"><Brand />
+        <div className="footer-message"><p>Ready to shape your outdoor space?</p><a className="footer-cta" href="#contact">Start with a free estimate <ArrowRight size={17} /></a></div>
+        <nav aria-label="Footer navigation">{navLinks.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
+      </div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} {company.name}</span><span>Fencing &amp; Outdoor Works · {company.area}</span><a className="back-top" href="#home">Back to top <ArrowUpRight size={15} /></a></div>
+    </div>
+  </footer>
 }
-
 export default function App() {
   return <><Header /><main><Hero /><About /><Services /><DesignComparison /><Projects /><Process /><Testimonials /><Contact /></main><Footer /></>
 }
